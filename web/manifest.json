@@ -1,6 +1,6 @@
 {
-    "name": "huzur_randevu",
-    "short_name": "huzur_randevu",
+    "name": "Huzur Özel Eğitim Kurumları Randevu Sistemi",
+    "short_name": "Huzur Randevu",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

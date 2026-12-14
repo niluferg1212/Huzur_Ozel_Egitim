@@ -1,23 +1,54 @@
 import 'package:flutter/material.dart';
 
+import '../models/cart_item.dart';
 import '../models/lesson.dart';
 import '../state/app_state.dart';
+import '../theme.dart';
 import '../widgets/lesson_image.dart';
+import '../widgets/student_name_dialog.dart';
 
-class DetailScreen extends StatelessWidget {
+class DetailScreen extends StatefulWidget {
   const DetailScreen({super.key});
 
   @override
+  State<DetailScreen> createState() => _DetailScreenState();
+}
+
+class _DetailScreenState extends State<DetailScreen> {
+  final AppState _state = AppState.instance;
+  int _staffIndex = 0;
+
+  Future<void> _addToCart(Lesson lesson) async {
+    final studentName = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => const StudentNameDialog(),
+    );
+    if (studentName == null || !mounted) return;
+
+    final staffName = lesson.staff.isEmpty ? '' : lesson.staff[_staffIndex].name;
+    final added = _state.addToCart(
+      CartItem(
+        lesson: lesson,
+        staffName: staffName,
+        studentName: studentName,
+      ),
+    );
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(added ? 'Sepete eklendi' : 'Bu randevu zaten sepette'),
+      ),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
-    // Route Arguments: önceki sayfadan gönderilen ders burada alınır
     final lesson = ModalRoute.of(context)!.settings.arguments as Lesson;
-    final state = AppState.instance;
 
     return ListenableBuilder(
-      listenable: state,
+      listenable: _state,
       builder: (context, _) {
-        final fav = state.isFavorite(lesson);
-        final inCart = state.inCart(lesson);
+        final fav = _state.isFavorite(lesson);
 
         return Scaffold(
           appBar: AppBar(
@@ -25,7 +56,7 @@ class DetailScreen extends StatelessWidget {
             actions: [
               IconButton(
                 icon: Icon(fav ? Icons.favorite : Icons.favorite_border),
-                onPressed: () => state.toggleFavorite(lesson),
+                onPressed: () => _state.toggleFavorite(lesson),
               ),
             ],
           ),
@@ -75,6 +106,13 @@ class DetailScreen extends StatelessWidget {
                             .map((entry) => _specBox(entry.key, entry.value))
                             .toList(),
                       ),
+                      if (lesson.staff.isNotEmpty) ...[
+                        const SizedBox(height: 16),
+                        _sectionTitle('Öğretmen / Uzman'),
+                        const SizedBox(height: 8),
+                        for (int i = 0; i < lesson.staff.length; i++)
+                          _staffTile(lesson, i),
+                      ],
                     ],
                   ),
                 ),
@@ -85,21 +123,42 @@ class DetailScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: FilledButton.icon(
-                onPressed: inCart
-                    ? null
-                    : () {
-                        state.addToCart(lesson);
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Sepete eklendi')),
-                        );
-                      },
-                icon: Icon(inCart ? Icons.check : Icons.add_shopping_cart),
-                label: Text(inCart ? 'Sepette' : 'Sepete ekle'),
+                onPressed: () => _addToCart(lesson),
+                icon: const Icon(Icons.add_shopping_cart),
+                label: const Text('Sepete ekle'),
               ),
             ),
           ),
         );
       },
+    );
+  }
+
+  Widget _staffTile(Lesson lesson, int index) {
+    final person = lesson.staff[index];
+    final selected = index == _staffIndex;
+
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(
+          color: selected ? huzurNavy : Colors.transparent,
+          width: 2,
+        ),
+      ),
+      child: ListTile(
+        onTap: () => setState(() => _staffIndex = index),
+        leading: const CircleAvatar(
+          backgroundColor: huzurTint,
+          child: Icon(Icons.person, color: huzurNavy),
+        ),
+        title: Text(person.name),
+        subtitle: Text(person.role),
+        trailing: Icon(
+          selected ? Icons.check_circle : Icons.circle_outlined,
+          color: selected ? huzurNavy : Colors.grey,
+        ),
+      ),
     );
   }
 

@@ -4,7 +4,6 @@ import '../models/lesson.dart';
 import '../state/app_state.dart';
 import 'lesson_image.dart';
 
-// GridView içindeki tek bir ders kartı
 class LessonCard extends StatelessWidget {
   final Lesson lesson;
   final VoidCallback onTap;
@@ -26,11 +25,10 @@ class LessonCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  LessonImage(lesson: lesson),
+                  LessonImage(lesson: lesson, iconSize: 32),
                   Positioned(
                     top: 4,
                     right: 4,
-                    // Kalp ikonu favori durumu değişince yeniden çizilir
                     child: ListenableBuilder(
                       listenable: state,
                       builder: (context, _) {
@@ -65,7 +63,8 @@ class LessonCard extends StatelessWidget {
                     lesson.title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                        fontSize: 12, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 4),
                   Row(
@@ -74,12 +73,16 @@ class LessonCard extends StatelessWidget {
                       Flexible(
                         child: Text(
                           lesson.type,
-                          style: const TextStyle(fontSize: 11, color: Colors.grey),
                           overflow: TextOverflow.ellipsis,
+                          style:
+                              const TextStyle(fontSize: 11, color: Colors.grey),
                         ),
                       ),
-                      Text('${lesson.price} ₺',
-                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+                      Text(
+                        '${lesson.price} ₺',
+                        style: const TextStyle(
+                            fontSize: 11, fontWeight: FontWeight.w600),
+                      ),
                     ],
                   ),
                 ],

@@ -16,7 +16,7 @@ class LessonImage extends StatelessWidget {
     3: Icons.extension,
     4: Icons.menu_book,
     5: Icons.hearing,
-    6: Icons.groups,
+    6: Icons.accessibility_new,
     7: Icons.child_care,
     8: Icons.toys,
   };

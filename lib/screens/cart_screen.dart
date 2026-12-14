@@ -46,9 +46,14 @@ class CartScreen extends StatelessWidget {
             itemCount: state.cart.length,
             separatorBuilder: (context, index) => const SizedBox(height: 8),
             itemBuilder: (context, index) {
-              final lesson = state.cart[index];
+              final item = state.cart[index];
+              final lesson = item.lesson;
+              final staffPart =
+                  item.staffName.isEmpty ? '' : '${item.staffName} · ';
+
               return Card(
                 child: ListTile(
+                  isThreeLine: true,
                   leading: SizedBox(
                     width: 56,
                     height: 56,
@@ -58,10 +63,12 @@ class CartScreen extends StatelessWidget {
                     ),
                   ),
                   title: Text(lesson.title),
-                  subtitle: Text('${lesson.type} · ${lesson.price} ₺'),
+                  subtitle: Text(
+                    'Öğrenci: ${item.studentName}\n$staffPart${lesson.price} ₺',
+                  ),
                   trailing: IconButton(
                     icon: const Icon(Icons.remove_circle_outline),
-                    onPressed: () => state.removeFromCart(lesson),
+                    onPressed: () => state.removeFromCart(item),
                   ),
                 ),
               );
@@ -108,7 +115,7 @@ class CartScreen extends StatelessWidget {
       builder: (dialogContext) {
         return AlertDialog(
           title: const Text('Talebiniz alındı'),
-          content: Text('$count ders için talebiniz iletildi. (Simülasyon)'),
+          content: Text('$count randevu talebiniz iletildi. (Simülasyon)'),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),

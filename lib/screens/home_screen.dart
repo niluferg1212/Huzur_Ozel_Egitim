@@ -4,6 +4,7 @@ import '../models/lesson.dart';
 import '../services/lesson_service.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+import '../widgets/huzur_logos.dart';
 import '../widgets/lesson_card.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -30,16 +31,18 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _loadLessons() async {
     setState(() => _loading = true);
-    final result = await LessonService.fetchLessons();
-    if (!mounted) return;
-    _state.lessons = result.lessons;
-    setState(() {
+    try {
+      final result = await LessonService.fetchLessons();
+      if (!mounted) return;
+      _state.lessons = result.lessons;
       _fromInternet = result.fromInternet;
-      _loading = false;
-    });
+    } catch (e) {
+      debugPrint('Ders yüklenemedi: $e');
+    }
+    if (!mounted) return;
+    setState(() => _loading = false);
   }
 
-  // Arama kutusu ve filtre çiplerine göre listeyi süzer
   List<Lesson> get _filtered {
     return _state.lessons.where((lesson) {
       final matchesType = _type == 'Tümü' || lesson.type == _type;
@@ -53,7 +56,13 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Huzur Randevu'),
+        toolbarHeight: 64,
+        title: const Text(
+          'Huzur Özel Eğitim Kurumları Randevu Sistemi',
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.favorite_border),
@@ -115,27 +124,37 @@ class _HomeScreenState extends State<HomeScreen> {
         borderRadius: BorderRadius.circular(16),
         gradient: const LinearGradient(colors: [huzurNavy, huzurLightBlue]),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          const Text(
-            'Çocuğunuz için doğru destek',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Çocuğunuz için doğru destek',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                  'Dersleri inceleyin, randevu için sepete ekleyin.',
+                  style: TextStyle(color: Colors.white, fontSize: 12),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  _fromInternet
+                      ? 'Veri: internetten (GET)'
+                      : 'Veri: yerel dosya',
+                  style: const TextStyle(color: Colors.white70, fontSize: 11),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 4),
-          const Text(
-            'Dersleri inceleyin, sepete ekleyin.',
-            style: TextStyle(color: Colors.white),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            _fromInternet ? 'Veri: internetten (GET)' : 'Veri: yerel dosya',
-            style: const TextStyle(color: Colors.white70, fontSize: 12),
-          ),
+          const SizedBox(width: 8),
+          const HuzurLogos(),
         ],
       ),
     );
@@ -177,8 +196,8 @@ class _HomeScreenState extends State<HomeScreen> {
         final lesson = lessons[index];
         return LessonCard(
           lesson: lesson,
-          // Route Arguments: dersi detay sayfasına taşıyoruz
-          onTap: () => Navigator.pushNamed(context, '/detail', arguments: lesson),
+          onTap: () =>
+              Navigator.pushNamed(context, '/detail', arguments: lesson),
         );
       },
     );

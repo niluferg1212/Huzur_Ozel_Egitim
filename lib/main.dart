@@ -21,7 +21,7 @@ class HuzurApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Huzur Randevu',
+      title: 'Huzur Özel Eğitim Kurumları Randevu Sistemi',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
       // Named routes: sayfaların adresleri

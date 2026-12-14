@@ -1,4 +1,4 @@
-# Huzur Randevu
+# Huzur Özel Eğitim Kurumları Randevu Sistemi
 
 Özel eğitim temalı, Flutter ile geliştirilmiş basit bir ders katalog uygulaması. Mobil Uygulama Geliştirme eğitimi bitirme projesidir. Tüm ders, fiyat ve isim verileri kurgusaldır ve eğitim amaçlıdır.
 
@@ -13,7 +13,7 @@
 
 ## Kullanılan Flutter sürümü
 
-`[flutter --version komutunun ilk satırını buraya yaz, örnek: Flutter 3.x.x]`
+`[flutter --version 3.50.3]`
 
 ## Kullanılan paketler
 
@@ -23,7 +23,7 @@
 ## Çalıştırma adımları
 
 ```bash
-git clone https://github.com/niluferg1212/huzur_randevu.git
+git clone https://github.com/niluferg1212/Huzur_Ozel_Egitim.
 cd huzur_randevu
 flutter pub get
 flutter run
@@ -46,7 +46,3 @@ assets/
   data/lessons.json    ders verisi
   images/              görseller
 ```
-
-## Ekran görüntüleri
-
-`[Ekran görüntülerini screenshots/ klasörüne koyup buraya ekle]`

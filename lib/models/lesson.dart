@@ -1,11 +1,14 @@
+import 'staff.dart';
+
 class Lesson {
   final int id;
   final String title;
-  final String type; // "Bireysel" veya "Grup"
+  final String type;
   final int price;
   final String image;
   final String description;
-  final Map<String, String> specs; // Süre, Yaş, Kişi gibi özellikler
+  final Map<String, String> specs;
+  final List<Staff> staff;
 
   const Lesson({
     required this.id,
@@ -15,10 +18,14 @@ class Lesson {
     required this.image,
     required this.description,
     required this.specs,
+    required this.staff,
   });
 
-  // JSON (Map) -> Lesson nesnesi
   factory Lesson.fromJson(Map<String, dynamic> json) {
+    final staffList = (json['staff'] as List<dynamic>? ?? [])
+        .map((item) => Staff.fromJson(item as Map<String, dynamic>))
+        .toList();
+
     return Lesson(
       id: json['id'] as int,
       title: json['title'] as String,
@@ -27,10 +34,10 @@ class Lesson {
       image: json['image'] as String,
       description: json['description'] as String,
       specs: Map<String, String>.from(json['specs'] as Map),
+      staff: staffList,
     );
   }
 
-  // Lesson nesnesi -> JSON (Map). Sepeti telefonda saklarken kullanılır.
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -40,6 +47,7 @@ class Lesson {
       'image': image,
       'description': description,
       'specs': specs,
+      'staff': staff.map((person) => person.toJson()).toList(),
     };
   }
 }
