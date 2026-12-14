@@ -1,0 +1,100 @@
+[
+  {
+    "id": 1,
+    "title": "Dil ve Konuşma Terapisi",
+    "type": "Bireysel",
+    "price": 750,
+    "image": "assets/images/dil.JPG",
+    "description": "Artikülasyon, akıcılık ve dil gelişimine yönelik birebir terapi seansı.",
+    "specs": { "Süre": "40 dk", "Yaş": "Her yaş", "Kişi": "1" },
+    "staff": [
+      { "name": "Ayşe Yılmaz", "role": "Dil ve Konuşma Terapisti" },
+      { "name": "Burak Aydın", "role": "Dil ve Konuşma Terapisti" }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Ergoterapi",
+    "type": "Bireysel",
+    "price": 700,
+    "image": "assets/images/ergoterapi.JPG",
+    "description": "İnce-kaba motor beceriler ve günlük yaşam becerilerine yönelik çalışma.",
+    "specs": { "Süre": "40 dk", "Yaş": "2-15", "Kişi": "1" },
+    "staff": [
+      { "name": "Selin Koç", "role": "Ergoterapist" }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Kavram Eğitimi",
+    "type": "Bireysel",
+    "price": 600,
+    "image": "assets/images/kavram.JPG",
+    "description": "Renk, sayı, zaman, yön gibi temel kavramların oyunlarla öğretimi.",
+    "specs": { "Süre": "40 dk", "Yaş": "3-12", "Kişi": "1" },
+    "staff": [
+      { "name": "Deniz Çelik", "role": "Özel Eğitim Öğretmeni" }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Okuma-Yazma Desteği",
+    "type": "Bireysel",
+    "price": 650,
+    "image": "assets/images/okuma.JPG",
+    "description": "Disleksi ve okuma güçlüğü yaşayan çocuklar için birebir destek.",
+    "specs": { "Süre": "40 dk", "Yaş": "6-15", "Kişi": "1" },
+    "staff": [
+      { "name": "Deniz Çelik", "role": "Özel Eğitim Öğretmeni" },
+      { "name": "Gizem Öztürk", "role": "Özel Eğitim Öğretmeni" }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Odyolojik Değerlendirme",
+    "type": "Bireysel",
+    "price": 900,
+    "image": "assets/images/odyoloji.JPG",
+    "description": "İşitme testi ve cihaz kontrolü; sonuçların aileyle paylaşılması.",
+    "specs": { "Süre": "60 dk", "Yaş": "Her yaş", "Kişi": "1" },
+    "staff": [
+      { "name": "Kerem Yıldız", "role": "Odyolog" }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Fizyoterapi",
+    "type": "Bireysel",
+    "price": 800,
+    "image": "assets/images/fizyoterapi.JPG",
+    "description": "Hareket, denge ve kas gelişimini desteklemeye yönelik birebir fizyoterapi seansı.",
+    "specs": { "Süre": "40 dk", "Yaş": "Her yaş", "Kişi": "1" },
+    "staff": [
+      { "name": "Mert Kaplan", "role": "Fizyoterapist" }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Okul Öncesi Hazırlık",
+    "type": "Grup",
+    "price": 450,
+    "image": "assets/images/okuloncesi.JPG",
+    "description": "İlkokula geçişte dikkat, kalem tutma ve sınıf kurallarına hazırlık.",
+    "specs": { "Süre": "60 dk", "Yaş": "3-6", "Kişi": "4-8" },
+    "staff": [
+      { "name": "Gizem Öztürk", "role": "Özel Eğitim Öğretmeni" }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Dikkat ve Oyun Grubu",
+    "type": "Grup",
+    "price": 400,
+    "image": "assets/images/dikkat.JPG",
+    "description": "Dikkat süresini artırmaya yönelik oyun temelli grup etkinlikleri.",
+    "specs": { "Süre": "50 dk", "Yaş": "5-9", "Kişi": "4-6" },
+    "staff": [
+      { "name": "Fatma Yağız", "role": "Ergoterapist" }
+    ]
+  }
+]
